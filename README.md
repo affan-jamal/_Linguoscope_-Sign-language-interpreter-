@@ -1,128 +1,65 @@
-# 🤟 Sign Language Interpreter
+# Linguoscope
 
-A real-time assistive communication tool that leverages computer vision and deep learning to recognize American Sign Language (ASL) alphabet gestures and convert them into readable text and spoken English using text-to-speech (TTS).
+Reads American Sign Language letters from a webcam, builds them into text and speaks the text aloud. A university project.
 
----
+![Linguoscope recognising "Thank You"](demo/out.png)
 
-## 🚀 Initial Commit: Sign Language Interpreter v1.0.0
+## What it recognises
 
-✨ **Features:**
-- Three operation modes:  
-  - 🧠 **Practice Mode** for learning and refining gestures  
-  - 📖 **Prediction Mode** for forming words and sentences  
-  - 🔊 **Prediction with Reading Mode** for full-text-to-speech interaction
-- Real-time gesture recognition using OpenCV and MediaPipe
-- Pre-trained CNN-based gesture classifier for ASL alphabet (except J and Z)
-- Stability threshold (1 sec) to reduce false positives
-- Tkinter GUI with dark theme and interactive controls
-- Intelligent image preprocessing for better recognition (resizing, ROI cropping, white background)
-- Text accumulation and audio output using pyttsx3 or gTTS
+30 signs: the letters A to Z except J and Q, plus "Hi", "Thank You", "I Love You", "This", "Machine" and "Food".
 
-🛠️ **Tech Stack:**
-- **Python 3.8+**
-- **OpenCV + MediaPipe** for gesture detection and tracking
-- **TensorFlow / Keras** for gesture classification
-- **Tkinter** for the desktop interface
-- **pyttsx3 / gTTS** for text-to-speech
-- **cvzone** for simplified hand tracking
-- **NumPy**, **Pandas** for data management
+It looks at one still frame at a time, so signs that depend on movement, such as J, are out of reach.
 
----
+## How it works
 
-## 📂 Project Structure
+1. MediaPipe (through cvzone) finds the hands in the camera picture.
+2. The hand area is cropped and centred on a white 300 × 300 square, so distance from the camera matters less.
+3. An image classifier picks one of the 30 signs. I trained it on my own pictures with Google's Teachable Machine.
+4. A sign counts only after it has been held for a second, which filters out flickering guesses.
+5. The text is spoken with pyttsx3, which works offline.
 
-```
-sign-language-interpreter/
-│
-├── Data/                       # Individually captured custom images for model training
-├── Model/                      # Custom-trained ASL gesture classification model using Teachable Machine
-├── demo/                       # Sample Output Images
-├── src/
-│   ├── mainGUi.py               # Entry point of the system
-│   └── detection.py             # Gesture detection logic using MediaPipe
-│
-├── requirements.txt             # All required Python dependencies
-└── README.md                    # This file
-```
+## Three modes
 
----
+| Mode | What it does |
+|---|---|
+| Practice | Shows the sign it sees |
+| Prediction | Builds text from the signs you hold |
+| Prediction with Reading | The same, and speaks the text when you press `R` |
 
-## 💡 How It Works
+Keys: `Space` adds a space, `C` clears the text, `Q` quits.
 
-1. **Live Feed**: Captures hand gestures in real-time using a standard webcam.
-2. **Detection & Tracking**: MediaPipe and OpenCV track and isolate the hand region.
-3. **Preprocessing**: Images are normalized and formatted on a white canvas.
-4. **Gesture Classification**: CNN model identifies static ASL gestures.
-5. **Translation Logic**: Depending on mode, text is accumulated and optionally converted to speech.
-6. **User Interface**: Users interact via an intuitive Tkinter GUI to select modes and view outputs.
+## Run it
 
----
-
-## 🖥️ Installation & Setup
+Needs Python 3.11 and a webcam. Python 3.12 and newer cannot install the TensorFlow version the model needs.
 
 ```bash
-# Clone the repository
 git clone https://github.com/affan-jamal/_Linguoscope_-Sign-language-interpreter-.git
 cd _Linguoscope_-Sign-language-interpreter-
-
-# Create a virtual environment
 python -m venv venv
-source venv/bin/activate      # On Windows: venv\Scripts\activate
-
-# Install dependencies
+venv\Scripts\activate          # on Mac or Linux: source venv/bin/activate
 pip install -r requirements.txt
-
-# Run the image capture script
-python src/data_collection.py   #This will open the camera window with hand landmarks for image capture for model training
-
-# Store the imaged in seperate directory inside Data folder
-
-# Run the system
 python src/mainGUi.py
 ```
 
----
+Run it from the main folder, because it looks for `Model/` there. The first start downloads a small hand-tracking file.
 
-## 📦 Requirements
+## Record your own signs
 
-```
-opencv-python
-mediapipe
-cvzone
-tensorflow
-numpy
-pandas
-pyttsx3 or gTTS
-tkinter (comes pre-installed with Python)
+`src/data_collection.py` saves the cropped hand pictures used for training. Set `folder` at the top of the file to an existing folder, run it, and press `S` for each picture.
+
+```bash
+python src/data_collection.py
 ```
 
----
+## Files
 
-## 📈 Future Enhancements
+```
+Model/                   the trained classifier and its labels
+src/mainGUi.py           the app
+src/data_collection.py   records training pictures
+demo/                    screenshots
+```
 
-- 🧠 Support dynamic signs (J and Z) using LSTM/Transformer-based models
-- 🌍 Extend to British Sign Language (BSL), Indian Sign Language (ISL)
-- 📱 Mobile/web deployment using React Native or Flask
-- 🤖 Add facial emotion detection for richer context
-- ☁️ Cloud sync & user personalization for adaptive learning
+## Author
 
----
-
-## 👨‍💻 Author
-
-- **Affan Jamal**    
-  Department of Computer Science and Engineering  
-  Yenepoya Institute of Technology, Mangalore  
-  [LinkedIn](www.linkedin.com/in/affan004) • [GitHub](https://github.com/Affan-04)
-
----
-
-## 🧪 Demo Screenshots
-
-| User Interface | Gesture Capture | Gesture Detection |
-|:-------------:|:---------------:|:------------------------:|
-| ![](demo/ui.png) | ![](demo/hand_capture.png) | ![](demo/out.png) |
-
----
-
-> Built with ❤️ to bridge the communication gap and empower accessibility for all.
+Affan Jamal, Yenepoya Institute of Technology · [LinkedIn](https://linkedin.com/in/affan-jamal) · [GitHub](https://github.com/affan-jamal)
