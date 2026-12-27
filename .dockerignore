@@ -1,0 +1,7 @@
+# Only what the image needs. Everything else, including .env and .git, stays out.
+*
+!pyproject.toml
+!uv.lock
+!app
+!models
+**/__pycache__
