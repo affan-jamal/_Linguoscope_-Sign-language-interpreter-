@@ -172,8 +172,6 @@ flowchart LR
 - **The 3D hand** is drawn by shaders from the same 21 joints. There is no 3D library and no build step. Without WebGL, the page shows still pictures.
 - **Taught signs** are compared with your hand in the browser. Only joint positions are stored.
 
-<img src="docs/phone.webp" width="200" align="right" alt="The app on a phone: a letter cut into the wall above a plaster hand, and the written text below">
-
 ### How accurate it is
 
 Measured on single pictures of hands the reader never saw in training.
@@ -188,8 +186,6 @@ Measured on single pictures of hands the reader never saw in training.
 The first three rows come from versions trained without those hands, using one or two of the four networks. The last row is the version in this repository. T, N and P are the hardest letters. "I Love You" has not been measured on real photos.
 
 It is a reading aid for fingerspelling, not a translator. American Sign Language has its own grammar, movement and facial expression, and this app reads none of those.
-
-<br clear="right">
 
 ### Put it online
 
