@@ -1,5 +1,10 @@
 __pycache__/
-venv/
 .venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.env
+.idea/
+.vscode/
 Data/
-hand_landmarker.task

@@ -1,0 +1,41 @@
+[project]
+name = "linguoscope"
+version = "1.0.0"
+description = "Reads American Sign Language signs from a camera and turns them into text and speech."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi>=0.168",
+    "mediapipe>=1.5",
+    "numpy>=2.2",
+    "onnxruntime>=1.32",
+    "pillow>=12",
+    "uvicorn[standard]>=0.58",
+]
+
+[dependency-groups]
+dev = ["httpx2", "mypy", "pre-commit", "pytest", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "C90", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.mypy]
+files = ["app", "tests"]
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["mediapipe.*", "onnxruntime.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
