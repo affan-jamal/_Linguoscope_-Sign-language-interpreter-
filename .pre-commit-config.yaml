@@ -1,0 +1,33 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=1000]
+        exclude: ^(docs|models)/
+      - id: check-toml
+      - id: check-yaml
+        args: [--unsafe] # docker-compose.prod.yml uses the !reset tag
+      - id: end-of-file-fixer
+        exclude: ^(app/static/fonts|models)/
+      - id: trailing-whitespace
+        exclude: ^app/static/fonts/
+  # Run through uv, so the versions are the ones in uv.lock.
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy
+        entry: uv run mypy
+        language: system
+        types: [python]
+        pass_filenames: false

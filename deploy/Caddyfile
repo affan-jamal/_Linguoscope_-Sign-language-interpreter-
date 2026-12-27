@@ -1,0 +1,21 @@
+{
+	servers {
+		timeouts {
+			# Stops clients that hold connections open by sending very slowly.
+			read_header 5s
+			read_body 10s
+		}
+	}
+}
+
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	request_body {
+		max_size 1MB
+	}
+	reverse_proxy app:8000 {
+		# Caddy waits for the whole picture, so stalled uploads never take up the app's connections.
+		request_buffers 1MB
+	}
+}

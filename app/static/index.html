@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#5f4a14" />
+    <title>Linguoscope: sign to your camera, get text and speech</title>
+    <meta
+      name="description"
+      content="Reads 24 American Sign Language letters from your camera, builds words and speaks them. Teach it your own signs."
+    />
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <link rel="preload" href="fonts/commissioner-flared.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="poses.json" as="fetch" crossorigin />
+    <link rel="modulepreload" href="scene.js" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body class="loading">
+    <div class="loader" role="status" aria-label="Loading Linguoscope">
+      <p aria-hidden="true">Linguoscope</p>
+      <p class="sunlit" aria-hidden="true">Linguoscope</p>
+    </div>
+
+    <div class="hall" id="hall">
+      <canvas id="wall" aria-hidden="true"></canvas>
+      <div class="still" id="still" aria-hidden="true" hidden><b id="still-letter"></b><img id="still-hand" alt="" /></div>
+
+      <header>
+        <h1>Linguoscope</h1>
+        <nav>
+          <a href="#signs">Signs</a>
+          <button type="button" id="teach-open">Teach a sign</button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="camera" id="camera" aria-label="Your camera" hidden>
+          <div class="frame"><video id="video" playsinline muted></video></div>
+          <button type="button" id="stop">Turn off</button>
+        </section>
+
+        <div class="ledge" id="ledge">
+          <section class="pitch" id="pitch" aria-label="Start">
+            <p class="lead">Hold a hand sign up to your camera. Linguoscope writes it down and reads it aloud.</p>
+            <div>
+              <button type="button" id="start" class="primary">Turn on camera</button>
+              <p id="note" role="status">Pictures go to this server to be read and are never saved.</p>
+            </div>
+          </section>
+
+          <section class="writing" id="writing" aria-label="Your text" hidden>
+            <p class="hint"><span class="sign" id="sign"></span><span id="hint" role="status"></span></p>
+            <p class="text" id="text" role="log" data-empty="Your words"></p>
+            <div class="buttons">
+              <button type="button" id="speak" class="primary" aria-keyshortcuts="R" disabled>
+                <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="speak-label">Read aloud</span>
+              </button>
+              <button type="button" id="space" aria-keyshortcuts="Space" disabled>Space</button>
+              <button type="button" id="undo" aria-keyshortcuts="Backspace" disabled>Undo</button>
+              <button type="button" id="clear" aria-keyshortcuts="C" disabled>Clear</button>
+            </div>
+          </section>
+
+          <form class="teach" id="teach" aria-label="Teach a sign" hidden>
+            <label for="teach-name">What does your sign mean?</label>
+            <input id="teach-name" maxlength="20" autocomplete="off" required />
+            <p class="ideas" id="ideas"></p>
+            <p id="teach-note" role="status">
+              Hold the sign for about three seconds and move your hand a little. Only the positions of your joints are
+              kept, in this browser.
+            </p>
+            <div class="buttons">
+              <button type="submit" class="primary" id="teach-start">Record</button>
+              <button type="button" id="teach-close">Close</button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+
+    <section class="collection" id="signs" aria-labelledby="signs-title">
+      <h2 id="signs-title">Signs it reads</h2>
+      <p>
+        Copy a hand as if you were looking in a mirror. Either hand works. J and Z are missing because they are drawn in
+        the air, and it reads one still picture at a time.
+      </p>
+      <ul id="letters"></ul>
+
+      <h2>Your own signs</h2>
+      <p>Teach it a word, a name, or your own way of making a letter. Your hand joins the collection.</p>
+      <ul id="own">
+        <li>
+          <button type="button" class="niche add" id="teach-add">Teach a sign</button>
+        </li>
+      </ul>
+    </section>
+    <noscript>Linguoscope needs JavaScript to use your camera.</noscript>
+  </body>
+</html>

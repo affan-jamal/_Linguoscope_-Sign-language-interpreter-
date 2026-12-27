@@ -1,7 +1,0 @@
-# The model was saved with Keras 2. TensorFlow 2.16 and newer cannot open it.
-tensorflow==2.15.1
-opencv-python
-mediapipe==1.5.0
-cvzone==2.0.0
-numpy
-pyttsx3
