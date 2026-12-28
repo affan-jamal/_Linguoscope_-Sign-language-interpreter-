@@ -2,11 +2,13 @@
 
 **Make a letter with your hand. The computer sees it, writes it down and says it out loud.**
 
-[![CI](https://github.com/affan-jamal/_Linguoscope_-Sign-language-interpreter-/actions/workflows/ci.yml/badge.svg)](https://github.com/affan-jamal/_Linguoscope_-Sign-language-interpreter-/actions/workflows/ci.yml)
+[![CI](https://github.com/affan-jamal/linguoscope/actions/workflows/ci.yml/badge.svg)](https://github.com/affan-jamal/linguoscope/actions/workflows/ci.yml)
 ![Python 3.13](https://img.shields.io/badge/Python-3.13-1d1708)
 ![Runs with Docker](https://img.shields.io/badge/runs%20with-Docker-1d1708)
 
 ![A plaster hand copies the signs H, E, L, L, O from the camera while the letters are cut into a sunlit wall](docs/demo.webp)
+
+**For developers:** FastAPI and MediaPipe find 21 joints in each hand, and four small networks on ONNX Runtime vote on the letter. On other people's hands it is right 77 to 81% of the time, and it stays silent when it is less than 60% sure. Tested in CI, runs in Docker. [How it works](#how-it-works) · [How accurate it is](#how-accurate-it-is)
 
 [Start](#start-in-4-steps) · [Play](#now-play) · [Help](#help-it-does-not-work) · [For grown-ups](#for-grown-ups)
 
@@ -22,7 +24,7 @@ Docker is the box that Linguoscope lives in. **Ask a grown-up to help with this 
 
 ### 2. Get Linguoscope
 
-👉 **[Download Linguoscope](https://github.com/affan-jamal/_Linguoscope_-Sign-language-interpreter-/archive/refs/heads/main.zip)**
+👉 **[Download Linguoscope](https://github.com/affan-jamal/linguoscope/archive/refs/heads/main.zip)**
 
 It comes in a zipped folder. On Windows, right-click it and choose **Extract All**. On a Mac, double-click it.
 
@@ -131,7 +133,7 @@ Linguoscope reads the American Sign Language alphabet, about ten pictures a seco
 **With a terminal instead of the start file:**
 
 ```bash
-git clone https://github.com/affan-jamal/_Linguoscope_-Sign-language-interpreter-.git linguoscope
+git clone https://github.com/affan-jamal/linguoscope.git
 cd linguoscope
 docker compose up --build        # then open http://localhost:8000
 ```
@@ -245,6 +247,7 @@ deploy/Caddyfile           HTTPS for production
 
 ### Credits
 
+- Code: [MIT licence](LICENSE). The models, pictures and typeface below keep their own licences.
 - Hand tracking: [MediaPipe](https://ai.google.dev/edge/mediapipe) (Apache 2.0)
 - Training pictures: [ASLNow!](https://huggingface.co/datasets/sid220/asl-now-fingerspelling) (MIT), [asl_letters](https://huggingface.co/datasets/EitanG98/asl_letters) (Unlicense) and my own
 - Test pictures only: [HaGRID](https://github.com/hukenovs/hagrid) (CC BY-SA 4.0)
